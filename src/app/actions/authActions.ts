@@ -39,7 +39,7 @@ export async function registerUser(
     const checkIfExsist = await prisma.user.findUnique({ where: { email } });
 
     if (checkIfExsist) {
-      return { status: 'error', error: 'User Already Exsist' };
+      return { status: 'error', error: 'User Already Exsist Please Login To continue' };
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
@@ -131,7 +131,7 @@ export async function signInUser(
       await sendVerificationEmail(email, token);
       return {
         status: 'error',
-        error: 'Please verify your email before logging in',
+        error: 'Verification email sent. Please check your inbox',
       };
     }
 
